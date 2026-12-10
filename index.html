@@ -1,0 +1,1266 @@
+<html lang="he" dir="rtl" id="mainHtml"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImE3ZTI3MWMzMmJkMTBkY2EwNTExOThmNjkwNjc3MGEzN2Q0MmRhM2IiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMzYxNTg0OTMzNzY0Nzc2NTAzNCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzVmYzMzOGRhMTg1OTVjYmRfY2lwaGVyX2FwcC5odG1sLTU3OCJ9LCJleHAiOjE3Njg1NjUzOTgsImlhdCI6MTc2ODU2MTc5OCwiYWxnIjoiUlMyNTYifQ.YCm6wDnZevVcnvtbn1xh9zQ0KO7Hao2xfk2fEzRsDgk2ddnVbV60tOFVqu-8h9WsiS35O2mDzXB9bj7HvYUx7HGz7udvt6dPwZmKuYWCom6c3sqOf5Spgxew0YjVX_DS3kvADEKRBlJf2B5L7LilFZ9j2hpnPj34lYQjmWNRoxoJzg15gkPary3AN1HEqI9tB4FZoNsSeF62htXn1jVXLxFFpApYeWBQ3G1pv8CUgr-uEQyMWNE2rDRsTwfRicflZmsG3F6D1ks6CZQ1ltpLjtgxbZLiEPtJ93W47yRcSU1TDXRqjk3eSDPzuSSur1Igm8z4IOC85ahoKZeyLJHhrg","c_5fc338da18595cbd_cipher_app.html-578")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Cipher App - Pro Max</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&amp;family=Readex+Pro:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0038b8;
+            --secondary: #ffffff;
+            --accent: #ffcc00;
+            --bg-1: #0038b8;
+            --bg-2: #ffffff;
+            --text-color: #2d3436;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --font-size: 18px;
+            --font-weight: 400;
+            --bg-image: none;
+            
+            /* Specific button colors requested */
+            --btn-backup: #2ecc71;
+            --btn-reset-settings: #f1c40f;
+            --btn-reset-all: #e74c3c;
+        }
+
+        /* Themes */
+        .theme-he { --bg-1: #0038b8; --bg-2: #ffffff; --primary: #0038b8; }
+        .theme-en { --bg-1: #b22234; --bg-2: #3c3b6e; --primary: #3c3b6e; }
+        .theme-ar { --bg-1: #007a3d; --bg-2: #000000; --primary: #ce1126; }
+        .theme-ru { --bg-1: #ffffff; --bg-2: #0039a6; --primary: #d52b1e; }
+        .theme-fr { --bg-1: #002395; --bg-2: #ed2939; --primary: #002395; }
+        .theme-es { --bg-1: #aa151b; --bg-2: #f1bf00; --primary: #aa151b; }
+        .theme-matrix { --bg-1: #000000; --bg-2: #003300; --primary: #00ff00; --text-color: #00ff00; --card-bg: rgba(0,20,0,0.95); --input-bg: #000; --border-color: #00ff00; }
+        .theme-cyber { --bg-1: #2d0036; --bg-2: #00d2ff; --primary: #ff00ff; --text-color: #ffffff; --card-bg: rgba(40,0,50,0.8); }
+        .theme-sunset { --bg-1: #ff512f; --bg-2: #dd2476; --primary: #ffffff; --text-color: #ffffff; --card-bg: rgba(255,255,255,0.2); }
+        .theme-forest { --bg-1: #134e5e; --bg-2: #71b280; --primary: #ffffff; --text-color: #ffffff; --card-bg: rgba(0,30,0,0.4); }
+
+        .dark-mode {
+            --text-color: #f1f2f6;
+            --card-bg: rgba(20, 20, 30, 0.95);
+            --input-bg: #1e272e;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .eye-comfort { filter: sepia(0.6) contrast(0.9) brightness(0.9); }
+
+        body {
+            font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+            background: var(--bg-image), linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-1), var(--bg-2));
+            background-size: cover, 400% 400%;
+            background-position: center;
+            background-attachment: fixed;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+            font-size: var(--font-size);
+            font-weight: var(--font-weight);
+            transition: background 0.5s ease, color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Settings Icon */
+        .settings-trigger {
+            position: fixed;
+            top: 20px;
+            z-index: 2001;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        [dir="rtl"] .settings-trigger { left: 20px; }
+        [dir="ltr"] .settings-trigger { right: 20px; }
+        .settings-trigger:hover { transform: rotate(90deg); scale: 1.1; }
+        .settings-trigger svg { width: 30px; height: 30px; fill: currentColor; }
+
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            width: 340px;
+            height: 100%;
+            background: #ffffff;
+            color: #333;
+            z-index: 2002;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 25px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .dark-mode .settings-panel { background: #1e272e; color: #fff; }
+        
+        [dir="rtl"] .settings-panel { left: -360px; }
+        [dir="ltr"] .settings-panel { right: -360px; }
+        [dir="rtl"] .settings-panel.open { left: 0; }
+        [dir="ltr"] .settings-panel.open { right: 0; }
+
+        .settings-group { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .dark-mode .settings-group { border-bottom-color: #333; }
+        .settings-group label { display: block; margin-bottom: 10px; font-weight: bold; font-size: 0.95rem; }
+
+        .settings-btn, .custom-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            font-family: inherit;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+        .dark-mode .settings-btn, .dark-mode .custom-select { background: #2d3436; color: #fff; border-color: #444; }
+
+        .btn-green { background: var(--btn-backup) !important; color: white !important; border: none; }
+        .btn-yellow { background: var(--btn-reset-settings) !important; color: #333 !important; border: none; }
+        .btn-red { background: var(--btn-reset-all) !important; color: white !important; border: none; }
+
+        /* Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.2);
+            width: 100%;
+            justify-content: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-link {
+            padding: 12px 24px;
+            margin: 0 4px;
+            border-radius: 30px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .tab-link.active { background: white; color: var(--primary); transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        /* Content Area */
+        .main-container { width: 90%; max-width: 850px; margin: 40px 0; }
+        .tab-content { background: var(--card-bg); padding: 40px; border-radius: 35px; box-shadow: 0 25px 70px rgba(0,0,0,0.2); border: 1px solid var(--border-color); }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 25px;
+            border-radius: 25px;
+            border: 2px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: inherit;
+            font-weight: inherit;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .result-area {
+            margin-top: 30px;
+            padding: 25px;
+            border: 3px dashed var(--primary);
+            border-radius: 25px;
+            text-align: center;
+            font-size: 1.5rem;
+            min-height: 70px;
+            word-break: break-all;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-main { background: var(--primary); color: white; border: none; padding: 20px; border-radius: 50px; font-weight: bold; width: 100%; margin-top: 25px; cursor: pointer; font-size: 1.2rem; transition: 0.3s; }
+        .btn-main:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        .instruction-card {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--primary);
+        }
+        .dark-mode .instruction-card { background: rgba(0,0,0,0.3); }
+
+        .copy-status { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #222; color: white; padding: 12px 40px; border-radius: 50px; display: none; z-index: 5000; }
+        .flag-img { width: 22px; height: 16px; border-radius: 3px; }
+
+        input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+        .cb-protanopia { filter: url('#protanopia-filter'); }
+        .cb-deuteranopia { filter: url('#deuteranopia-filter'); }
+        .cb-tritanopia { filter: url('#tritanopia-filter'); }
+        .hidden-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
+    </style>
+</head>
+<body class="theme-he" id="bodyNode">
+
+    <svg class="hidden-svg">
+        <filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0, 0.558, 0.442, 0, 0, 0, 0, 0.242, 0.758, 0, 0, 0, 0, 0, 1, 0"></feColorMatrix></filter>
+        <filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0, 0.7, 0.3, 0, 0, 0, 0, 0.3, 0.7, 0, 0, 0, 0, 0, 1, 0"></feColorMatrix></filter>
+        <filter id="tritanopia-filter"><feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0, 0, 0.433, 0.567, 0, 0, 0, 0.475, 0.525, 0, 0, 0, 0, 0, 1, 0"></feColorMatrix></filter>
+    </svg>
+
+    <button class="settings-trigger" onclick="toggleSettings()" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.91,7.62,6.29L5.23,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.72,8.87 c-0.11,0.2-0.06,0.47,0.12,0.61l2.03,1.58C4.84,11.36,4.82,11.68,4.82,12c0,0.32,0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.5c-1.93,0-3.5-1.57-3.5-3.5 s1.57-3.5,3.5-3.5s3.5,1.57,3.5,3.5S13.93,13.5,12,15.5z"></path></svg>
+    </button>
+
+    <div class="settings-panel open" id="settingsPanel">
+                <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3>הגדרות מתקדמות</h3>
+                    <button onclick="toggleSettings()" style="background:none; border:none; font-size:24px; cursor:pointer; color:inherit;">✕</button>
+                </div>
+                <div class="settings-group">
+                    <label>🌍 בחירת שפה</label>
+                    <div style="display:flex; flex-direction: column; gap:6px;">
+                        <button class="settings-btn" onclick="changeLanguage('he')"><img src="https://flagcdn.com/w20/il.png" class="flag-img"> עברית</button>
+                        <button class="settings-btn" onclick="changeLanguage('en')"><img src="https://flagcdn.com/w20/us.png" class="flag-img"> English</button>
+                        <button class="settings-btn" onclick="changeLanguage('ar')"><img src="https://flagcdn.com/w20/sa.png" class="flag-img"> العربية</button>
+                        <button class="settings-btn" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w20/ru.png" class="flag-img"> Русский</button>
+                        <button class="settings-btn" onclick="changeLanguage('fr')"><img src="https://flagcdn.com/w20/fr.png" class="flag-img"> Français</button>
+                        <button class="settings-btn" onclick="changeLanguage('es')"><img src="https://flagcdn.com/w20/es.png" class="flag-img"> Español</button>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <label>🎨 ערכת נושא / רקע</label>
+                    <select class="custom-select" id="themeSelect" onchange="setTheme(this.value)">
+                        <option value="auto">מותאם לשפה</option>
+                        <option value="theme-he">ישראל 🇮🇱</option>
+                        <option value="theme-en">ארה"ב 🇺🇸</option>
+                        <option value="theme-ar">ערבי 🇸🇦</option>
+                        <option value="theme-ru">רוסי 🇷🇺</option>
+                        <option value="theme-fr">צרפתי 🇫🇷</option>
+                        <option value="theme-es">ספרדי 🇪🇸</option>
+                        <option value="theme-matrix">מטריקס 🟢</option>
+                        <option value="theme-cyber">סייבר 🟣</option>
+                        <option value="theme-sunset">שקיעה 🌅</option>
+                        <option value="theme-forest">יער 🌳</option>
+                    </select>
+                    <button class="settings-btn" onclick="document.getElementById('themeFile').click()" style="font-size: 0.8rem; justify-content: center;">📥 ייבוא עיצוב או תמונה...</button>
+                </div>
+                <div class="settings-group">
+                    <label>♿ נגישות</label>
+                    <span style="font-size:0.8rem;">גודל טקסט</span>
+                    <input type="range" min="14" max="40" value="18" oninput="document.documentElement.style.setProperty('--font-size', this.value+'px')">
+                    <span style="font-size:0.8rem;">עובי גופן</span>
+                    <input type="range" min="300" max="900" step="100" value="400" oninput="document.documentElement.style.setProperty('--font-weight', this.value)">
+                    <label style="margin-top:10px;">התאמת עיוורון צבעים:</label>
+                    <select class="custom-select" onchange="setColorBlindness(this.value)">
+                        <option value="none">None</option>
+                        <option value="cb-protanopia">Protanopia</option>
+                        <option value="cb-deuteranopia">Deuteranopia</option>
+                    </select>
+                    <button class="settings-btn" onclick="toggleEyeComfort()">👓 מצב נוחות עיניים</button>
+                    <button class="settings-btn" onclick="toggleDarkMode()">🌙 מצב חשוך</button>
+                </div>
+                <div class="settings-group">
+                    <label>🛡️ אבטחה</label>
+                    <button class="settings-btn" onclick="toggleSecurity()">🛡️ מצב כוכביות: <span>כבוי</span></button>
+                </div>
+                <div class="settings-group" style="border:none;">
+                    <button class="settings-btn btn-green" onclick="downloadApp()">💾 גיבוי אפליקציה</button>
+                    <button class="settings-btn btn-yellow" onclick="resetSettings()">⚙️ איפוס הגדרות</button>
+                    <button class="settings-btn btn-red" onclick="location.reload()">🗑️ מחיקת הכל</button>
+                </div>
+            </div>
+
+    <nav class="nav-tabs" id="navTabs">
+                <button class="tab-link active" onclick="switchTab('encrypt-tab')">🔒 מצפין</button>
+                <button class="tab-link " onclick="switchTab('decrypt-tab')">🔓 מפענח</button>
+                <button class="tab-link " onclick="switchTab('learn-tab')">📖 לימוד</button>
+                <button class="tab-link " onclick="switchTab('game-tab')">🎮 משחק</button>
+            </nav>
+
+    <div class="main-container">
+        <div id="dynamic-content">
+                    <div class="tab-content">
+                        <h2>🔒 מצפין</h2>
+                        <textarea id="eIn" placeholder="הקלידו טקסט להצפנה..."></textarea>
+                        <button class="btn-main" onclick="copyContent('eOut')">📋 העתקת הצופן ללוח</button>
+                        <div id="eOut" class="result-area">...</div>
+                    </div></div>
+    </div>
+
+    <div id="status" class="copy-status"></div>
+    <input type="file" id="themeFile" style="display:none" onchange="importThemeOrImage(event)">
+
+    <script>
+        const translations = {
+            he: {
+                name: 'עברית', dir: 'rtl', theme: 'theme-he', alphabet: "אבגדהוזחטיכלמנסעפצקרשת",
+                ui: {
+                    settings: "הגדרות מתקדמות", lang: "🌍 בחירת שפה", theme: "🎨 ערכת נושא / רקע", access: "♿ נגישות",
+                    size: "גודל טקסט", weight: "עובי גופן", colorblind: "התאמת עיוורון צבעים:", comfort: "👓 מצב נוחות עיניים", dark: "🌙 מצב חשוך",
+                    security: "🛡️ אבטחה", starMode: "🛡️ מצב כוכביות", starOn: "פעיל", starOff: "כבוי", instant: "מיידי", delay: "השהיה",
+                    autoDelete: "🕒 מחיקה אוטומטית", noDelete: "ללא מחיקה", import: "📥 ייבוא עיצוב או תמונה...",
+                    backup: "💾 גיבוי אפליקציה", resetSets: "⚙️ איפוס הגדרות", resetAll: "🗑️ מחיקת הכל",
+                    copyTxt: "הועתק ללוח!", encryptBtn: "📋 העתקת הצופן ללוח", decryptBtn: "🔍 פענוח אוטומטי",
+                    placeholderEnc: "הקלידו טקסט להצפנה...", placeholderDec: "הדביקו צופן לפענוח...",
+                    learnTitle1: "🔡 ערכי האותיות", learnTitle2: "🔒 איך להצפין?", learnTitle3: "🔓 איך לפענח?",
+                    learnStep1: "1. לוקחים את הערך של האות הנוכחית.",
+                    learnStep2: "2. מוסיפים לו את הערך של האות הבאה במילה.",
+                    learnStep3: "3. אם התוצאה עוברת את ה-22, ממשיכים בסבב.",
+                    learnExample: "דוגמה: 'אב'. א(1) + ב(2) = ג(3).",
+                    learnDecStep: "בשיטה זו, הפענוח דורש ניחוש של האות האחרונה או שילובים הגיוניים.",
+                    gameTitle: "מה יהיה הצופן?", checkBtn: "בדיקה", win: "✨ כל הכבוד! ✨", lose: "❌ נסו שוב.",
+                    themes: { auto: "מותאם לשפה", he: "ישראל 🇮🇱", en: "ארה\"ב 🇺🇸", ar: "ערבי 🇸🇦", ru: "רוסי 🇷🇺", fr: "צרפתי 🇫🇷", es: "ספרדי 🇪🇸", matrix: "מטריקס 🟢", cyber: "סייבר 🟣", sunset: "שקיעה 🌅", forest: "יער 🌳" }
+                },
+                tabs: { enc: '🔒 מצפין', dec: '🔓 מפענח', lrn: '📖 לימוד', gm: '🎮 משחק' }
+            },
+            en: {
+                name: 'English', dir: 'ltr', theme: 'theme-en', alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                ui: {
+                    settings: "Advanced Settings", lang: "🌍 Select Language", theme: "🎨 Theme / Background", access: "♿ Accessibility",
+                    size: "Text Size", weight: "Font Weight", colorblind: "Color Blindness Filter:", comfort: "👓 Eye Comfort Mode", dark: "🌙 Dark Mode",
+                    security: "🛡️ Security", starMode: "🛡️ Asterisk Mode", starOn: "ON", starOff: "OFF", instant: "Instant", delay: "Delay",
+                    autoDelete: "🕒 Auto-Delete", noDelete: "No Auto-Delete", import: "📥 Import Theme/Image...",
+                    backup: "💾 Backup App", resetSets: "⚙️ Reset Settings", resetAll: "Factory Reset",
+                    copyTxt: "Copied!", encryptBtn: "📋 Copy Cipher", decryptBtn: "🔍 Auto Decrypt",
+                    placeholderEnc: "Type text to encrypt...", placeholderDec: "Paste cipher to decrypt...",
+                    learnTitle1: "🔡 Letter Values", learnTitle2: "🔒 How to Encrypt?", learnTitle3: "🔓 How to Decrypt?",
+                    learnStep1: "1. Take current letter value.",
+                    learnStep2: "2. Add next letter value.",
+                    learnStep3: "3. Wrap around if length exceeded.",
+                    learnExample: "Ex: 'AB' -> 'C'.",
+                    learnDecStep: "Decryption requires guessing the tail or logical deduction.",
+                    gameTitle: "Guess the cipher?", checkBtn: "Check", win: "✨ Well Done! ✨", lose: "❌ Try Again.",
+                    themes: { auto: "Auto (Language)", he: "Israel 🇮🇱", en: "USA 🇺🇸", ar: "Arabic 🇸🇦", ru: "Russian 🇷🇺", fr: "French 🇫🇷", es: "Spanish 🇪🇸", matrix: "Matrix 🟢", cyber: "Cyber 🟣", sunset: "Sunset 🌅", forest: "Forest 🌳" }
+                },
+                tabs: { enc: '🔒 Encrypt', dec: '🔓 Decrypt', lrn: '📖 Learn', gm: '🎮 Game' }
+            },
+            ar: {
+                name: 'العربية', dir: 'rtl', theme: 'theme-ar', alphabet: "أبتثجحخدذرزسشصضطظعغفقكلمنهوي",
+                ui: {
+                    settings: "إعدادات متقدمة", lang: "🌍 اختيار اللغة", theme: "🎨 المظهر / الخلفية", access: "♿ سهولة الوصول",
+                    size: "حجم النص", weight: "سمك الخط", colorblind: "مرشح عمى الألوان:", comfort: "👓 وضع الراحة", dark: "🌙 الوضع الداكن",
+                    security: "🛡️ الأمان", starMode: "🛡️ وضع النجوم", starOn: "تفعيل", starOff: "إيقاف", instant: "فوري", delay: "تأخير",
+                    autoDelete: "🕒 الحذف التلقائي", noDelete: "لا حذف", import: "📥 استيراد مظهر...",
+                    backup: "💾 نسخة احتياطية", resetSets: "⚙️ إعادة الإعدادات", resetAll: "مسח الكل",
+                    copyTxt: "تم النسخ!", encryptBtn: "📋 نسخ التشفير", decryptBtn: "🔍 فك التشفير",
+                    placeholderEnc: "اكتب النص للتشفير...", placeholderDec: "ضع الشفرة لفكها...",
+                    learnTitle1: "🔡 قيم الحروف", learnTitle2: "🔒 كيف تشفر؟", learnTitle3: "🔓 كيف تفك؟",
+                    learnStep1: "1. خذ قيمة الحرف الحالي.",
+                    learnStep2: "2. أضف قيمة الحرف التالي.",
+                    learnStep3: "3. العودة من البداية إذا تجاوزت الحد.",
+                    learnExample: "مثال: أ + ب = ت",
+                    learnDecStep: "يتطلب فك التشفير تخمين الحرف الأخير أو المحاولة المنطقية.",
+                    gameTitle: "ما هي الشفرة؟", checkBtn: "تحقق", win: "✨ أحسنت! ✨", lose: "❌ حاول ثانية.",
+                    themes: { auto: "تلقائي", he: "إسرائيل 🇮🇱", en: "أمريكا 🇺🇸", ar: "عربي 🇸🇦", ru: "روسيا 🇷🇺", fr: "فرنسا 🇫🇷", es: "إسبانيا 🇪🇸", matrix: "ماتريكس 🟢", cyber: "سيبر 🟣", sunset: "غروب 🌅", forest: "غابة 🌳" }
+                },
+                tabs: { enc: '🔒 تشفير', dec: '🔓 فك', lrn: '📖 تعلم', gm: '🎮 لعبة' }
+            },
+            ru: {
+                name: 'Русский', dir: 'ltr', theme: 'theme-ru', alphabet: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
+                ui: {
+                    settings: "Настройки", lang: "🌍 Выбор языка", theme: "🎨 Тема / Фон", access: "♿ Доступность",
+                    size: "Размер текста", weight: "Толщина шрифта", colorblind: "Фильтр дальтонизма:", comfort: "👓 Комфорт для глаз", dark: "🌙 Темный режим",
+                    security: "🛡️ Безопасность", starMode: "🛡️ Режим звездочек", starOn: "Вкл", starOff: "Выкл", instant: "Мгновенно", delay: "Задержка",
+                    autoDelete: "🕒 Автоудаление", noDelete: "Нет", import: "📥 Импорт темы...",
+                    backup: "💾 Бэкап приложения", resetSets: "⚙️ Сброс настроек", resetAll: "Сброс до заводских",
+                    copyTxt: "Скопировано!", encryptBtn: "📋 Копировать шифр", decryptBtn: "🔍 Расшифровать",
+                    placeholderEnc: "Текст для шифрования...", placeholderDec: "Шифр для расшифровки...",
+                    learnTitle1: "🔡 Значения букв", learnTitle2: "🔒 Как шифровать?", learnTitle3: "🔓 Как расшифровать?",
+                    learnStep1: "1. Возьмите значение текущей буквы.",
+                    learnStep2: "2. Добавьте значение следующей буквы.",
+                    learnStep3: "3. Если превышен алфавит, начните круг.",
+                    learnExample: "Пример: А + Б = В",
+                    learnDecStep: "Декодирование требует угадывания последней буквы.",
+                    gameTitle: "Какой будет шифр?", checkBtn: "Проверить", win: "✨ Отлично! ✨", lose: "❌ Попробуй еще.",
+                    themes: { auto: "Авто", he: "Израиль 🇮🇱", en: "США 🇺🇸", ar: "Арабский 🇸🇦", ru: "Россия 🇷🇺", fr: "Франция 🇫🇷", es: "Испания 🇪🇸", matrix: "Матрица 🟢", cyber: "Кибер 🟣", sunset: "Закат 🌅", forest: "Лес 🌳" }
+                },
+                tabs: { enc: '🔒 Шифр', dec: '🔓 Дешифр', lrn: '📖 Обучение', gm: '🎮 Игра' }
+            },
+            fr: {
+                name: 'Français', dir: 'ltr', theme: 'theme-fr', alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                ui: {
+                    settings: "Paramètres", lang: "🌍 Langue", theme: "🎨 Thème / Fond", access: "♿ Accessibilité",
+                    size: "Taille", weight: "Poids", colorblind: "Daltonisme:", comfort: "👓 Confort visuel", dark: "🌙 Mode sombre",
+                    security: "🛡️ Sécurité", starMode: "🛡️ Mode astérisque", starOn: "ON", starOff: "OFF", instant: "Instantané", delay: "Délai",
+                    autoDelete: "🕒 Auto-suppression", noDelete: "Non", import: "📥 Importer thème...",
+                    backup: "💾 Sauvegarder", resetSets: "⚙️ Réinitialiser options", resetAll: "Tout effacer",
+                    copyTxt: "Copié!", encryptBtn: "📋 Copier le code", decryptBtn: "🔍 Décrypter",
+                    placeholderEnc: "Texte à crypter...", placeholderDec: "Code à décrypter...",
+                    learnTitle1: "🔡 Valeurs", learnTitle2: "🔒 Comment crypter?", learnTitle3: "🔓 Comment décrypter?",
+                    learnStep1: "1. Prenez la valeur de la lettre actuelle.",
+                    learnStep2: "2. Ajoutez la valeur de la suivante.",
+                    learnStep3: "3. Repartez au début si nécessaire.",
+                    learnExample: "Ex: A + B = C",
+                    learnDecStep: "Le décryptage nécessite de deviner la fin de chaîne.",
+                    gameTitle: "Quel est le code?", checkBtn: "Vérifier", win: "✨ Bravo! ✨", lose: "❌ Réessayez.",
+                    themes: { auto: "Auto", he: "Israël 🇮🇱", en: "USA 🇺🇸", ar: "Arabe 🇸🇦", ru: "Russe 🇷🇺", fr: "France 🇫🇷", es: "Espagne 🇪🇸", matrix: "Matrix 🟢", cyber: "Cyber 🟣", sunset: "Sunset 🌅", forest: "Forêt 🌳" }
+                },
+                tabs: { enc: '🔒 Crypter', dec: '🔓 Décrypter', lrn: '📖 Apprendre', gm: '🎮 Jeu' }
+            },
+            es: {
+                name: 'Español', dir: 'ltr', theme: 'theme-es', alphabet: "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ",
+                ui: {
+                    settings: "Ajustes", lang: "🌍 Idioma", theme: "🎨 Tema / Fondo", access: "♿ Accesibilidad",
+                    size: "Tamaño", weight: "Grosor", colorblind: "Daltonismo:", comfort: "👓 Confort visual", dark: "🌙 Modo oscuro",
+                    security: "🛡️ Seguridad", starMode: "🛡️ Modo asterisco", starOn: "SÍ", starOff: "NO", instant: "Instante", delay: "Retraso",
+                    autoDelete: "🕒 Auto-borrado", noDelete: "No", import: "📥 Importar...",
+                    backup: "💾 Respaldar", resetSets: "⚙️ Reset ajustes", resetAll: "Reset total",
+                    copyTxt: "Copiado!", encryptBtn: "📋 Copiar cifrado", decryptBtn: "🔍 Descifrar",
+                    placeholderEnc: "Texto para cifrar...", placeholderDec: "Código para descifrar...",
+                    learnTitle1: "🔡 Valores", learnTitle2: "🔒 ¿Cómo cifrar?", learnTitle3: "🔓 ¿Cómo descifrar?",
+                    learnStep1: "1. Tome el valor de la letra.",
+                    learnStep2: "2. Sume la siguiente.",
+                    learnStep3: "3. Reinicie si pasa el límite.",
+                    learnExample: "Ej: A + B = C",
+                    learnDecStep: "Descifrar requiere adivinar el final o lógica.",
+                    gameTitle: "¿Cifrado correcto?", checkBtn: "Check", win: "✨ Muy bien! ✨", lose: "❌ Prueba otra vez.",
+                    themes: { auto: "Auto", he: "Israel 🇮🇱", en: "USA 🇺🇸", ar: "Áרבה 🇸🇦", ru: "Rusia 🇷🇺", fr: "Francia 🇫🇷", es: "España 🇪🇸", matrix: "Matrix 🟢", cyber: "Cyber 🟣", sunset: "Ocaso 🌅", forest: "Bosque 🌳" }
+                },
+                tabs: { enc: '🔒 Cifrar', dec: '🔓 Descifrar', lrn: '📖 Aprender', gm: '🎮 Juego' }
+            }
+        };
+
+        let currentLang = 'he';
+        let currentTab = 'encrypt-tab';
+        let isDarkMode = false;
+        let isSecurity = false;
+        let originalBuffer = "";
+
+        function toggleSettings() { document.getElementById('settingsPanel').classList.toggle('open'); }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('mainHtml').dir = translations[lang].dir;
+            document.getElementById('mainHtml').lang = lang;
+            renderSettings();
+            renderTabs();
+            renderActiveTab();
+            setTheme(document.getElementById('themeSelect')?.value || 'auto');
+        }
+
+        function resetSettings() {
+            document.documentElement.style.setProperty('--font-size', '18px');
+            document.documentElement.style.setProperty('--font-weight', '400');
+            document.documentElement.style.setProperty('--bg-image', 'none');
+            isDarkMode = false;
+            document.body.classList.remove('dark-mode', 'eye-comfort', 'cb-protanopia', 'cb-deuteranopia');
+            changeLanguage('he');
+        }
+
+        function renderSettings() {
+            const panel = document.getElementById('settingsPanel');
+            const u = translations[currentLang].ui;
+            panel.innerHTML = `
+                <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3>${u.settings}</h3>
+                    <button onclick="toggleSettings()" style="background:none; border:none; font-size:24px; cursor:pointer; color:inherit;">✕</button>
+                </div>
+                <div class="settings-group">
+                    <label>${u.lang}</label>
+                    <div style="display:flex; flex-direction: column; gap:6px;">
+                        <button class="settings-btn" onclick="changeLanguage('he')"><img src="https://flagcdn.com/w20/il.png" class="flag-img"> ${translations.he.name}</button>
+                        <button class="settings-btn" onclick="changeLanguage('en')"><img src="https://flagcdn.com/w20/us.png" class="flag-img"> ${translations.en.name}</button>
+                        <button class="settings-btn" onclick="changeLanguage('ar')"><img src="https://flagcdn.com/w20/sa.png" class="flag-img"> ${translations.ar.name}</button>
+                        <button class="settings-btn" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w20/ru.png" class="flag-img"> ${translations.ru.name}</button>
+                        <button class="settings-btn" onclick="changeLanguage('fr')"><img src="https://flagcdn.com/w20/fr.png" class="flag-img"> ${translations.fr.name}</button>
+                        <button class="settings-btn" onclick="changeLanguage('es')"><img src="https://flagcdn.com/w20/es.png" class="flag-img"> ${translations.es.name}</button>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <label>${u.theme}</label>
+                    <select class="custom-select" id="themeSelect" onchange="setTheme(this.value)">
+                        <option value="auto">${u.themes.auto}</option>
+                        <option value="theme-he">${u.themes.he}</option>
+                        <option value="theme-en">${u.themes.en}</option>
+                        <option value="theme-ar">${u.themes.ar}</option>
+                        <option value="theme-ru">${u.themes.ru}</option>
+                        <option value="theme-fr">${u.themes.fr}</option>
+                        <option value="theme-es">${u.themes.es}</option>
+                        <option value="theme-matrix">${u.themes.matrix}</option>
+                        <option value="theme-cyber">${u.themes.cyber}</option>
+                        <option value="theme-sunset">${u.themes.sunset}</option>
+                        <option value="theme-forest">${u.themes.forest}</option>
+                    </select>
+                    <button class="settings-btn" onclick="document.getElementById('themeFile').click()" style="font-size: 0.8rem; justify-content: center;">${u.import}</button>
+                </div>
+                <div class="settings-group">
+                    <label>${u.access}</label>
+                    <span style="font-size:0.8rem;">${u.size}</span>
+                    <input type="range" min="14" max="40" value="18" oninput="document.documentElement.style.setProperty('--font-size', this.value+'px')">
+                    <span style="font-size:0.8rem;">${u.weight}</span>
+                    <input type="range" min="300" max="900" step="100" value="400" oninput="document.documentElement.style.setProperty('--font-weight', this.value)">
+                    <label style="margin-top:10px;">${u.colorblind}</label>
+                    <select class="custom-select" onchange="setColorBlindness(this.value)">
+                        <option value="none">None</option>
+                        <option value="cb-protanopia">Protanopia</option>
+                        <option value="cb-deuteranopia">Deuteranopia</option>
+                    </select>
+                    <button class="settings-btn" onclick="toggleEyeComfort()">${u.comfort}</button>
+                    <button class="settings-btn" onclick="toggleDarkMode()">${u.dark}</button>
+                </div>
+                <div class="settings-group">
+                    <label>${u.security}</label>
+                    <button class="settings-btn" onclick="toggleSecurity()">${u.starMode}: <span>${isSecurity ? u.starOn : u.starOff}</span></button>
+                </div>
+                <div class="settings-group" style="border:none;">
+                    <button class="settings-btn btn-green" onclick="downloadApp()">${u.backup}</button>
+                    <button class="settings-btn btn-yellow" onclick="resetSettings()">${u.resetSets}</button>
+                    <button class="settings-btn btn-red" onclick="location.reload()">${u.resetAll}</button>
+                </div>
+            `;
+        }
+
+        function renderTabs() {
+            const nav = document.getElementById('navTabs');
+            const t = translations[currentLang].tabs;
+            nav.innerHTML = `
+                <button class="tab-link ${currentTab==='encrypt-tab'?'active':''}" onclick="switchTab('encrypt-tab')">${t.enc}</button>
+                <button class="tab-link ${currentTab==='decrypt-tab'?'active':''}" onclick="switchTab('decrypt-tab')">${t.dec}</button>
+                <button class="tab-link ${currentTab==='learn-tab'?'active':''}" onclick="switchTab('learn-tab')">${t.lrn}</button>
+                <button class="tab-link ${currentTab==='game-tab'?'active':''}" onclick="switchTab('game-tab')">${t.gm}</button>
+            `;
+        }
+
+        function switchTab(tab) { currentTab = tab; renderTabs(); renderActiveTab(); }
+
+        function renderActiveTab() {
+            const container = document.getElementById('dynamic-content');
+            const u = translations[currentLang].ui;
+            const t = translations[currentLang];
+            originalBuffer = "";
+
+            if (currentTab === 'encrypt-tab') {
+                container.innerHTML = `
+                    <div class="tab-content">
+                        <h2>${translations[currentLang].tabs.enc}</h2>
+                        <textarea id="eIn" placeholder="${u.placeholderEnc}"></textarea>
+                        <button class="btn-main" onclick="copyContent('eOut')">${u.encryptBtn}</button>
+                        <div id="eOut" class="result-area">...</div>
+                    </div>`;
+                document.getElementById('eIn').addEventListener('input', handleSecureInput);
+            } else if (currentTab === 'decrypt-tab') {
+                container.innerHTML = `
+                    <div class="tab-content">
+                        <h2>${translations[currentLang].tabs.dec}</h2>
+                        <textarea id="dIn" placeholder="${u.placeholderDec}"></textarea>
+                        <button class="btn-main" onclick="doDecrypt()">${u.decryptBtn}</button>
+                        <div id="dOut" class="result-area">...</div>
+                    </div>`;
+            } else if (currentTab === 'learn-tab') {
+                let alphaHtml = "";
+                Array.from(t.alphabet).forEach((c, i) => {
+                    alphaHtml += `<div style="background:rgba(255,255,255,0.8); padding:8px; border-radius:8px; text-align:center; border:1px solid #ddd; color:#333;">${c}<br><small>${i+1}</small></div>`;
+                });
+                container.innerHTML = `
+                    <div class="tab-content">
+                        <section style="margin-bottom:40px;">
+                            <h2 style="color:var(--primary);">${u.learnTitle1}</h2>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap:8px;">${alphaHtml}</div>
+                        </section>
+
+                        <section style="margin-bottom:40px;">
+                            <h2 style="color:var(--primary);">${u.learnTitle2}</h2>
+                            <div class="instruction-card">
+                                <p>${u.learnStep1}</p>
+                                <p>${u.learnStep2}</p>
+                                <p>${u.learnStep3}</p>
+                                <div style="background:rgba(0,0,0,0.05); padding:10px; border-radius:10px; margin-top:10px; font-style:italic;">
+                                    ${u.learnExample}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 style="color:var(--primary);">${u.learnTitle3}</h2>
+                            <div class="instruction-card">
+                                <p>${u.learnDecStep}</p>
+                            </div>
+                        </section>
+                    </div>`;
+            } else if (currentTab === 'game-tab') {
+                container.innerHTML = `
+                    <div class="tab-content" style="text-align:center;">
+                        <h2>${u.gameTitle}</h2>
+                        <div style="font-size:3rem; margin:20px; color:var(--primary); font-weight:bold;">HOME</div>
+                        <input type="text" id="gIn" class="settings-btn" style="text-align:center;">
+                        <button class="btn-main" onclick="checkGame('HOME')">${u.checkBtn}</button>
+                        <div id="gFeedback" style="margin-top:20px;"></div>
+                    </div>`;
+            }
+        }
+
+        function getCharData(char, lang) {
+            if (!char) return null;
+            let code = char.toUpperCase().charCodeAt(0);
+            if (lang === 'he' && code >= 1488 && code <= 1514) {
+                const finalMap = {1501:1500, 1507:1506, 1509:1508, 1503:1502, 1511:1510};
+                if(finalMap[code]) code = finalMap[code];
+                return { val: code - 1488 + 1, start: 1488, range: 22 };
+            }
+            if (lang === 'ar' && code >= 1569 && code <= 1610) {
+                 return { val: code - 1569 + 1, start: 1569, range: 42 };
+            }
+            if (lang === 'ru' && code >= 1040 && code <= 1071) {
+                 return { val: code - 1040 + 1, start: 1040, range: 32 };
+            }
+            if (code >= 65 && code <= 90) return { val: code - 65 + 1, start: 65, range: 26 };
+            return null;
+        }
+
+        function encrypt(text, lang) {
+            let chars = Array.from(text); let result = "";
+            for (let i = 0; i < chars.length; i++) {
+                let dataI = getCharData(chars[i], lang);
+                if (!dataI) { result += chars[i]; continue; }
+                let nextIdx = (i + 1) % chars.length;
+                let dataNext = getCharData(chars[nextIdx], lang);
+                let sc = 0; while (!dataNext && sc < chars.length) { nextIdx = (nextIdx + 1) % chars.length; dataNext = getCharData(chars[nextIdx], lang); sc++; }
+                let combined = dataNext ? dataI.val + dataNext.val : dataI.val;
+                while (combined > dataI.range) combined -= dataI.range;
+                result += String.fromCharCode(dataI.start + combined - 1);
+            }
+            return result;
+        }
+
+        function decrypt(text, lang) {
+            let chars = Array.from(text); let result = Array(chars.length).fill("");
+            for (let i = chars.length - 1; i >= 0; i--) {
+                let dataI = getCharData(chars[i], lang);
+                if (!dataI) { result[i] = chars[i]; continue; }
+                let nextIdx = (i + 1) % chars.length;
+                let dataNext = getCharData(chars[nextIdx], lang);
+                let sc = 0; while (!dataNext && sc < chars.length) { nextIdx = (nextIdx + 1) % chars.length; dataNext = getCharData(chars[nextIdx], lang); sc++; }
+                let valNext = dataNext ? dataNext.val : 0;
+                let originalVal = dataI.val - valNext;
+                while (originalVal < 1) originalVal += dataI.range;
+                result[i] = String.fromCharCode(dataI.start + originalVal - 1);
+            }
+            return result.join("");
+        }
+
+        function doDecrypt() {
+            const val = document.getElementById('dIn').value;
+            document.getElementById('dOut').innerText = decrypt(val, currentLang) || "...";
+        }
+
+        function checkGame(word) {
+            const input = document.getElementById('gIn').value.toUpperCase();
+            const correct = encrypt(word, 'en');
+            const feed = document.getElementById('gFeedback');
+            if(input === correct) feed.innerHTML = `<h3 style="color:green">${translations[currentLang].ui.win}</h3>`;
+            else feed.innerHTML = `<h3 style="color:red">${translations[currentLang].ui.lose}</h3>`;
+        }
+
+        function handleSecureInput(e) {
+            const area = e.target;
+            const currentVal = area.value;
+            if (currentVal.length < originalBuffer.length) originalBuffer = originalBuffer.substring(0, currentVal.length);
+            else if (currentVal.length > originalBuffer.length) originalBuffer += currentVal.substring(originalBuffer.length);
+            document.getElementById('eOut').innerText = encrypt(originalBuffer, currentLang) || "...";
+            if (isSecurity) area.value = "*".repeat(originalBuffer.length);
+        }
+
+        function toggleSecurity() { isSecurity = !isSecurity; renderSettings(); renderActiveTab(); }
+        function toggleDarkMode() { isDarkMode = !isDarkMode; document.body.classList.toggle('dark-mode', isDarkMode); renderSettings(); }
+        function toggleEyeComfort() { document.body.classList.toggle('eye-comfort'); }
+        function setColorBlindness(v) { document.body.classList.remove('cb-protanopia', 'cb-deuteranopia'); if(v!=='none') document.body.classList.add(v); }
+        
+        function setTheme(theme) {
+            document.body.className = isDarkMode ? 'dark-mode ' : '';
+            if(theme === 'auto') document.body.classList.add(translations[currentLang].theme);
+            else document.body.classList.add(theme);
+        }
+
+        function copyContent(id) {
+            const text = document.getElementById(id).innerText;
+            if(text === "...") return;
+            const temp = document.createElement('textarea');
+            temp.value = text; document.body.appendChild(temp);
+            temp.select(); document.execCommand('copy'); document.body.removeChild(temp);
+            const s = document.getElementById('status');
+            s.innerText = translations[currentLang].ui.copyTxt; s.style.display = 'block'; setTimeout(() => s.style.display='none', 2000);
+        }
+
+        function importThemeOrImage(e) {
+            const file = e.target.files[0]; if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { document.documentElement.style.setProperty('--bg-image', `url(${ev.target.result})`); };
+            reader.readAsDataURL(file);
+        }
+
+        function downloadApp() {
+            const b = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+            const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cipher_app.html'; a.click();
+        }
+
+        window.onload = () => changeLanguage('he');
+    </script>
+
+</body></html>
